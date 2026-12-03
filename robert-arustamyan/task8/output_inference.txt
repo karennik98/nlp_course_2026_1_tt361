@@ -1,0 +1,57 @@
+=== Loaded topics ===
+Topic 0: Hockey (max, period, play, power, second)
+Topic 1: Software & General Discussion (know, person, people, problem, windows)
+Topic 2: Computers & Software (use, problem, program, want, files)
+Topic 3: Christianity (jesus, god, people, think, matthew)
+Topic 4: Health & Medicine (use, health, father, year, years)
+Topic 5: Space & Hardware (space, nasa, shuttle, use, windows)
+Topic 6: Mixed: Sales, Games, Israel (good, excellent, new, think, missing)
+Topic 7: For Sale & Requests (edu, thanks, like, know, mail)
+Topic 8: Politics & War (Armenian Genocide) (people, armenian, armenians, turkish, government)
+Topic 9: Religion Debate (argument, people, true, believe, like)
+
+=== Sample 1 ===
+Document: The new graphics card delivers amazing performance for gaming. The GPU can handle 4K resolution easi...
+  1. Software & General Discussion (topic 1): 42.79%
+     Top words: know, person, people, problem, windows
+  2. For Sale & Requests (topic 7): 31.96%
+     Top words: edu, thanks, like, know, mail
+  3. Space & Hardware (topic 5): 21.75%
+     Top words: space, nasa, shuttle, use, windows
+
+=== Sample 2 ===
+Document: Scientists discovered a new exoplanet orbiting a distant star in the habitable zone. The research te...
+  1. Mixed: Sales, Games, Israel (topic 6): 70.24%
+     Top words: good, excellent, new, think, missing
+  2. Politics & War (Armenian Genocide) (topic 8): 24.75%
+     Top words: people, armenian, armenians, turkish, government
+  3. Computers & Software (topic 2): 0.80%
+     Top words: use, problem, program, want, files
+
+=== Sample 3 ===
+Document: The basketball team won the championship after an incredible final game. The players celebrated with...
+  1. Mixed: Sales, Games, Israel (topic 6): 83.13%
+     Top words: good, excellent, new, think, missing
+  2. For Sale & Requests (topic 7): 12.49%
+     Top words: edu, thanks, like, know, mail
+  3. Computers & Software (topic 2): 0.71%
+     Top words: use, problem, program, want, files
+
+=== Sample 4 ===
+Document: Congress passed a new bill regarding healthcare reform. The president is expected to sign the legisl...
+  1. Politics & War (Armenian Genocide) (topic 8): 73.92%
+     Top words: people, armenian, armenians, turkish, government
+  2. Religion Debate (topic 9): 13.82%
+     Top words: argument, people, true, believe, like
+  3. Software & General Discussion (topic 1): 9.30%
+     Top words: know, person, people, problem, windows
+
+=== Sample 5 ===
+Document: I love cooking Italian food at home. Pasta carbonara and margherita pizza are my favorite dishes to ...
+  1. Health & Medicine (topic 4): 47.89%
+     Top words: use, health, father, year, years
+  2. Religion Debate (topic 9): 44.79%
+     Top words: argument, people, true, believe, like
+  3. Computers & Software (topic 2): 1.23%
+     Top words: use, problem, program, want, files
+
