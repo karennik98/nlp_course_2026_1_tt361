@@ -4,14 +4,13 @@ import pandas as pd
 STATES = ["H", "S"]
 COLORS = ["R", "G", "B"]
 
-# 1. Տվյալների կարդալ
 try:
     df = pd.read_csv("student_data.csv")
 except FileNotFoundError:
     raise SystemExit("Սխալ: 'student_data.csv' ֆայլը չի գտնվել")
 df = df.sort_values(["StudentID", "Day"]).reset_index(drop=True)
 
-# 2. Part 1: պարամետրերի սովորեցում
+# Part 1: պարամետրերի սովորեցում
 # Initial: P(M1) = Count(M1 առաջին օրը) / ուսանողների ընդհանուր թիվ
 first_days = df[df["Day"] == df.groupby("StudentID")["Day"].transform("min")]
 n_students = df["StudentID"].nunique()
@@ -38,7 +37,7 @@ print(pd.DataFrame(A).T.round(4), "\n")
 print("Emission matrix B (տող = State, սյուն = Color):")
 print(pd.DataFrame(B).T.round(4), "\n")
 
-# 3. Part 2: թեստավորում, դիտարկում R, B, G
+# Part 2: թեստավորում, դիտարկում R, B, G
 obs = ["R", "B", "G"]
 results = []
 for seq in itertools.product(STATES, repeat=3):
