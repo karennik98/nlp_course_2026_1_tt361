@@ -1,0 +1,33 @@
+Accuracy: 0.83%
+
+capital-common-countries: 0.00% (0/42)
+capital-world: 0.00% (0/66)
+currency: 0.00% (0/28)
+city-in-state: 3.33% (1/30)
+family: 6.94% (5/72)
+gram1-adjective-to-adverb: 0.00% (0/156)
+gram2-opposite: 0.00% (0/272)
+gram3-superlative: 0.00% (0/156)
+gram4-present-participle: 0.00% (0/110)
+gram5-nationality-adjective: 1.11% (5/451)
+gram6-past-tense: 0.00% (0/12)
+gram7-plural: 2.78% (2/72)
+gram8-plural-verbs: 0.00% (0/90)
+Total accuracy: 0.83% (13/1557)
+
+Classification Report:
+testdf accuracy: 89.26%
+
+              precision    recall  f1-score   support
+
+   accidents       0.88      0.91      0.90       291
+     culture       0.83      0.82      0.83       199
+     economy       0.89      0.90      0.89       413
+    politics       0.85      0.87      0.86       326
+     society       0.71      0.67      0.69       326
+       sport       0.99      0.98      0.98       559
+     weather       0.99      0.98      0.99       371
+
+    accuracy                           0.89      2485
+   macro avg       0.88      0.88      0.88      2485
+weighted avg       0.89      0.89      0.89      2485
