@@ -1,0 +1,61 @@
+Training documents: 9943
+Sentences: 83626
+Tokens: 1395881
+Unique words before filtering: 88242
+Words with frequency >= 5: 22096
+Epoch 1/20: 4229019 positive pairs
+Epoch 2/20: 4225915 positive pairs
+Epoch 3/20: 4227481 positive pairs
+Epoch 4/20: 4223111 positive pairs
+Epoch 5/20: 4227044 positive pairs
+Epoch 6/20: 4227548 positive pairs
+Epoch 7/20: 4222871 positive pairs
+Epoch 8/20: 4224745 positive pairs
+Epoch 9/20: 4226005 positive pairs
+Epoch 10/20: 4225673 positive pairs
+Epoch 11/20: 4226600 positive pairs
+Epoch 12/20: 4221163 positive pairs
+Epoch 13/20: 4229237 positive pairs
+Epoch 14/20: 4224562 positive pairs
+Epoch 15/20: 4223133 positive pairs
+Epoch 16/20: 4227154 positive pairs
+Epoch 17/20: 4228447 positive pairs
+Epoch 18/20: 4226356 positive pairs
+Epoch 19/20: 4218272 positive pairs
+Epoch 20/20: 4228795 positive pairs
+Trained vocabulary: 22096
+
+հայաստան:
+  վրաստան: 0.4737
+  մալթա: 0.4588
+  լյուքսեմբուրգ: 0.4528
+  բուլղարիա: 0.4485
+  բարգավաճ: 0.4481
+
+քաղաք:
+  ստեփանավանից: 0.6118
+  ավտոբուսով: 0.5595
+  քաղաքներ: 0.5312
+  ցյուրիխ: 0.5182
+  մալագա: 0.5005
+
+տնտեսություն:
+  ագրարային: 0.5588
+  աղքատություն: 0.5357
+  կառավարելի: 0.5288
+  առողջապահություն: 0.5207
+  ատգ: 0.5176
+
+մարզիկ:
+  հունա: 0.5513
+  վեցակի: 0.5473
+  կրծքանշաններ: 0.5424
+  ջութակահար: 0.5352
+  յանա: 0.5343
+
+երեւան:
+  քաղաքի: 0.6076
+  կազան: 0.5791
+  անապա: 0.5679
+  կիեւ: 0.5231
+  խճուղի: 0.5096
