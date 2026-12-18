@@ -1,0 +1,5 @@
+Training documents: 9943
+Sentences: 83626
+Tokens: 1395881
+Unique words before filtering: 88242
+Words with frequency >= 5: 22096
