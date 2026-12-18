@@ -1,0 +1,18 @@
+Word2Vec
+  Unseen words represented: 0/4
+  Mean cosine on the three rare pairs: 0.6809
+  teacher:teaching = computer:?: lookup (0.8237)
+  natural:naturally = quick:?: fix (0.6997)
+
+FastText
+  Unseen words represented: 4/4
+  Mean cosine on the three rare pairs: 0.8223
+  teacher:teaching = computer:?: computing (0.8711)
+  natural:naturally = quick:?: quickly (0.8748)
+
+GloVe
+  Unseen words represented: 0/4
+  Mean cosine on the three rare pairs: -0.0355
+  teacher:teaching = computer:?: lyricist's (0.5016)
+  natural:naturally = quick:?: unhurt (0.4366)
+

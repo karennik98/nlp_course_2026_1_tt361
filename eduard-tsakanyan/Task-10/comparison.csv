@@ -1,0 +1,37 @@
+Experiment,Query,Model,Result
+OOV,teachable,Word2Vec,OOV: no vector
+OOV,teachable,FastText,OOV vector available
+OOV,teachable,GloVe,OOV: no vector
+OOV,unteacher,Word2Vec,OOV: no vector
+OOV,unteacher,FastText,OOV vector available
+OOV,unteacher,GloVe,OOV: no vector
+OOV,supercomputer,Word2Vec,OOV: no vector
+OOV,supercomputer,FastText,OOV vector available
+OOV,supercomputer,GloVe,OOV: no vector
+OOV,miscomputation,Word2Vec,OOV: no vector
+OOV,miscomputation,FastText,OOV vector available
+OOV,miscomputation,GloVe,OOV: no vector
+OOV,unnaturally,Word2Vec,in vocabulary
+OOV,unnaturally,FastText,in vocabulary
+OOV,unnaturally,GloVe,in vocabulary
+Rare words,unteachable / teacher,Word2Vec,0.6348
+Rare words,unteachable / teacher,FastText,0.6846
+Rare words,unteachable / teacher,GloVe,-0.0519
+Rare words,recomputation / computation,Word2Vec,0.8662
+Rare words,recomputation / computation,FastText,0.9739
+Rare words,recomputation / computation,GloVe,0.0937
+Rare words,unnaturalness / natural,Word2Vec,0.5418
+Rare words,unnaturalness / natural,FastText,0.8083
+Rare words,unnaturalness / natural,GloVe,-0.1483
+Top 5,teaching,Word2Vec,"counseling (0.8491), 10-year (0.8407), selecting (0.8366), continuing (0.8272), qualifications (0.8271)"
+Top 5,teaching,FastText,"preaching (0.9244), aching (0.9200), sky-reaching (0.9044), out-reaching (0.9027), far-reaching (0.8967)"
+Top 5,teaching,GloVe,"sets (0.6437), slide (0.6052), methods (0.5950), lantern (0.5284), range (0.4384)"
+Top 5,computation,Word2Vec,"paralanguage (0.9450), modification (0.9443), adaptable (0.9443), dispersement (0.9433), precluded (0.9422)"
+Top 5,computation,FastText,"compilation (0.9741), recomputation (0.9739), complication (0.9564), compensation (0.9541), co-optation (0.9435)"
+Top 5,computation,GloVe,"arithmetic (0.6129), repute (0.4904), taoism (0.4743), intermolecular (0.4743), shintoism (0.4667)"
+Analogy,teacher:teaching = computer:?,Word2Vec,"lookup (0.8237), measurement (0.8191), manifold (0.8186), detection (0.7925), equilibrium (0.7892)"
+Analogy,teacher:teaching = computer:?,FastText,"computing (0.8711), compiling (0.8480), operating (0.8304), comprising (0.8274), combining (0.8273)"
+Analogy,teacher:teaching = computer:?,GloVe,"lyricist's (0.5016), alberto (0.4954), giggles (0.4817), lorenz (0.4729), papier-mache (0.4723)"
+Analogy,natural:naturally = quick:?,Word2Vec,"fix (0.6997), nadine (0.6946), argiento (0.6943), cathy (0.6923), gilborn (0.6895)"
+Analogy,natural:naturally = quick:?,FastText,"quickly (0.8748), quickie (0.8270), bluntly (0.8098), hotly (0.8019), slyly (0.8017)"
+Analogy,natural:naturally = quick:?,GloVe,"unhurt (0.4366), feasible (0.3831), transplant (0.3793), assailed (0.3755), quite (0.3697)"
