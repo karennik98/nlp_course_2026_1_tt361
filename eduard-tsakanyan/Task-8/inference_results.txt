@@ -1,0 +1,36 @@
+Loaded topics:
+0: Hockey and technical discussion
+1: Computing and ethics
+2: Software support and files
+3: Christianity and religious discussion
+4: Health and family
+5: Space exploration and hardware
+6: Games and current affairs
+7: Classifieds and online discussion
+8: Armenian history and geopolitics
+9: Philosophical arguments and beliefs
+
+Document: The new graphics card delivers amazing performance for gaming. The GPU can handle 4K resolution easily with ray tracing enabled. Gamers will love the improved f
+Computing and ethics: 42.79% | know, person, people, problem, windows
+Classifieds and online discussion: 31.96% | edu, thanks, like, know, mail
+Space exploration and hardware: 21.75% | space, nasa, shuttle, use, windows
+
+Document: Scientists discovered a new exoplanet orbiting a distant star in the habitable zone. The research team published their findings in Nature journal. This discover
+Games and current affairs: 70.24% | good, excellent, new, think, missing
+Armenian history and geopolitics: 24.75% | people, armenian, armenians, turkish, government
+Software support and files: 0.80% | use, problem, program, want, files
+
+Document: The basketball team won the championship after an incredible final game. The players celebrated with fans in the stadium. It was the team's first title in twent
+Games and current affairs: 83.13% | good, excellent, new, think, missing
+Classifieds and online discussion: 12.49% | edu, thanks, like, know, mail
+Software support and files: 0.71% | use, problem, program, want, files
+
+Document: Congress passed a new bill regarding healthcare reform. The president is expected to sign the legislation next week. The policy will affect millions of citizens
+Armenian history and geopolitics: 73.92% | people, armenian, armenians, turkish, government
+Philosophical arguments and beliefs: 13.82% | argument, people, true, believe, like
+Computing and ethics: 9.30% | know, person, people, problem, windows
+
+Document: I love cooking Italian food at home. Pasta carbonara and margherita pizza are my favorite dishes to make. Fresh ingredients make all the difference in authentic
+Health and family: 47.89% | use, health, father, year, years
+Philosophical arguments and beliefs: 44.79% | argument, people, true, believe, like
+Software support and files: 1.23% | use, problem, program, want, files

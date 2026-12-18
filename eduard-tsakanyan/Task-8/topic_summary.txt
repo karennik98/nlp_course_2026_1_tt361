@@ -1,0 +1,11 @@
+Recorded dominant topics and probability gaps:
+Text 1: Computing and ethics (42.79%)
+  Gap to Classifieds and online discussion: 10.83 percentage points
+Text 2: Games and current affairs (70.24%)
+  Gap to Armenian history and geopolitics: 45.49 percentage points
+Text 3: Games and current affairs (83.13%)
+  Gap to Classifieds and online discussion: 70.64 percentage points
+Text 4: Armenian history and geopolitics (73.92%)
+  Gap to Philosophical arguments and beliefs: 60.10 percentage points
+Text 5: Health and family (47.89%)
+  Gap to Philosophical arguments and beliefs: 3.10 percentage points
