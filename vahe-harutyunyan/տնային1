@@ -1,0 +1,48 @@
+import pandas as pd
+import re
+import nltk
+from nltk.corpus import stopwords
+
+nltk.download('stopwords')
+stop_words = set(stopwords.words('english'))
+
+
+df['hashtags'] = df['tweet_text'].apply(lambda x: re.findall(r'#\w+', str(x)))
+
+df['emails'] = df['tweet_text'].apply(lambda x: re.findall(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}', str(x)))
+
+
+def remove_usernames(text):
+    return re.sub(r'@\w+', '', str(text))
+
+def remove_links(text):
+    return re.sub(r'https?://\S+|www\.\S+', '', str(text))
+
+def remove_non_ascii_symbols(text):
+    return str(text).encode('ascii', 'ignore').decode('utf-8')
+
+def to_lower(text):
+    return str(text).lower()
+
+def remove_stop_words(text):
+    words = str(text).split()
+    filtered_words = [word for word in words if word.lower() not in stop_words]
+    return ' '.join(filtered_words)
+
+def remove_digits(text):
+    return re.sub(r'\d+', '', str(text))
+
+def remove_special_characters(text):
+    return re.sub(r'[^\w\s]', '', str(text))
+
+
+df['clean_tweet_text'] = df['tweet_text']
+
+
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(remove_usernames)
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(remove_links)
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(remove_non_ascii_symbols)
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(to_lower)
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(remove_digits)
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(remove_special_characters)
+df['clean_tweet_text'] = df['clean_tweet_text'].apply(remove_stop_words)

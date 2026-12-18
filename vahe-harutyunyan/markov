@@ -1,0 +1,86 @@
+import random
+import re
+import sys
+from collections import defaultdict
+
+FILE = "robert_frost.txt"
+END = "END"
+
+
+def read_lines(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return [l for l in f.read().splitlines()]
+    except OSError as e:
+        sys.exit(f"Cannot read '{path}': {e}")
+
+
+def clean(line):
+    return re.sub(r"[^\w\s']", "", line.lower()).replace("'", "").split()
+
+
+def normalize(counts):
+    """{key: {word: count}} -> {key: {word: probability}}"""
+    return {k: {w: c / sum(d.values()) for w, c in d.items()} for k, d in counts.items()}
+
+
+def train(lines):
+    first_cnt = defaultdict(int)
+    t1 = defaultdict(lambda: defaultdict(int))
+    t2 = defaultdict(lambda: defaultdict(int))
+    n_lines = 0
+    for line in lines:
+        words = clean(line)
+        if not words:
+            continue
+        n_lines += 1
+        first_cnt[words[0]] += 1                       
+        seq = words + [END]
+        for i in range(len(seq) - 1):                  
+            t1[seq[i]][seq[i + 1]] += 1
+        for i in range(len(seq) - 2):                   
+            t2[(seq[i], seq[i + 1])][seq[i + 2]] += 1
+    initial = {w: c / n_lines for w, c in first_cnt.items()}    
+    return initial, normalize(t1), normalize(t2)
+
+
+def pick(dist, deterministic=False):
+    if deterministic:
+        return max(dist, key=dist.get)
+    r, cum = random.random(), 0.0
+    for w, p in dist.items():                          
+        cum += p
+        if r < cum:
+            return w
+    return w
+
+
+def generate_line(initial, t1, t2, deterministic=False, max_len=15):
+    w1 = pick(initial, deterministic)
+    if w1 not in t1:
+        return w1
+    w2 = pick(t1[w1], deterministic)
+    words = [w1]
+    if w2 == END:
+        return " ".join(words)
+    words.append(w2)
+    while len(words) < max_len:
+        key = (words[-2], words[-1])
+        dist = t2.get(key) or t1.get(words[-1])        
+        if not dist:
+            break
+        w = pick(dist, deterministic)
+        if w == END:
+            break
+        words.append(w)
+    return " ".join(words)
+
+
+if __name__ == "__main__":
+    initial, t1, t2 = train(read_lines(FILE))
+    print("=== Cumulative probability method (random) ===")
+    for _ in range(4):
+        print(generate_line(initial, t1, t2))
+    print("\n=== Deterministic method (argmax) ===")
+    for _ in range(4):
+        print(generate_line(initial, t1, t2, deterministic=True))

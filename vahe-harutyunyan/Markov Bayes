@@ -1,0 +1,78 @@
+import math
+import re
+import sys
+from collections import defaultdict
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+EPS = 1.0          # smoothing constant (epsilon)
+CSV = sys.argv[1] if len(sys.argv) > 1 else "spam.csv"
+
+
+def preprocess(text):
+    return re.sub(r"[^a-z0-9\s]", " ", str(text).lower()).split()
+
+
+class MarkovClass:
+    """First-order Markov chain over words for one class (spam or ham)."""
+
+    def __init__(self, token_lists):
+        self.first = defaultdict(int)
+        self.trans = defaultdict(lambda: defaultdict(int))
+        self.out = defaultdict(int)          
+        self.vocab = set()
+        self.N = 0
+        for toks in token_lists:
+            if not toks:
+                continue
+            self.N += 1
+            self.first[toks[0]] += 1
+            self.vocab.update(toks)
+            for a, b in zip(toks[:-1], toks[1:]):
+                self.trans[a][b] += 1
+                self.out[a] += 1
+        self.M = len(self.vocab)
+
+    def log_pi(self, w):         
+        return math.log((self.first.get(w, 0) + EPS) / (self.N + EPS * self.M))
+
+    def log_A(self, a, b):        
+        c = self.trans[a].get(b, 0) if a in self.trans else 0
+        return math.log((c + EPS) / (self.out.get(a, 0) + EPS * self.M))
+
+    def log_likelihood(self, toks):
+        ll = self.log_pi(toks[0])
+        for a, b in zip(toks[:-1], toks[1:]):
+            ll += self.log_A(a, b)
+        return ll
+
+
+def main():
+    df = pd.read_csv(CSV, encoding="latin-1")
+    df = df.rename(columns={df.columns[0]: "label", df.columns[1]: "message"})[["label", "message"]].dropna()
+    train, test = train_test_split(df, test_size=0.2, random_state=42, stratify=df.label)
+
+    tok = lambda s: [preprocess(m) for m in s]
+    spam_model = MarkovClass(tok(train[train.label == "spam"].message))
+    ham_model = MarkovClass(tok(train[train.label == "ham"].message))
+    log_p_spam = math.log((train.label == "spam").sum() / len(train))
+    log_p_ham = math.log((train.label == "ham").sum() / len(train))
+
+    def predict(text):
+        t = preprocess(text)
+        if not t:
+            return "ham" if log_p_ham >= log_p_spam else "spam"
+        s = spam_model.log_likelihood(t) + log_p_spam
+        h = ham_model.log_likelihood(t) + log_p_ham
+        return "spam" if s > h else "ham"
+
+    preds = [predict(m) for m in test.message]
+    acc = sum(p == y for p, y in zip(preds, test.label)) / len(test)
+    print(f"Train: {len(train)}  Test: {len(test)}")
+    print(f"Accuracy: {acc:.4f}")
+    print(pd.crosstab(test.label.values, pd.Series(preds, name="predicted"), rownames=["actual"]))
+
+
+if __name__ == "__main__":
+    main()

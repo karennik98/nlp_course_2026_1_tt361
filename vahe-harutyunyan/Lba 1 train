@@ -1,0 +1,27 @@
+import os
+from gensim import corpora, models
+from sklearn.datasets import fetch_20newsgroups
+
+from lda_common import preprocess
+
+NUM_TOPICS, PASSES = 10, 15
+
+data = fetch_20newsgroups(subset="train", remove=("headers", "footers", "quotes"))
+texts = data.data[:1000]                                  
+docs = [preprocess(t) for t in texts]
+
+dictionary = corpora.Dictionary(docs)
+dictionary.filter_extremes(no_below=5, no_above=0.5)      
+corpus = [dictionary.doc2bow(d) for d in docs]
+print(f"Documents: {len(docs)}, vocabulary size: {len(dictionary)}")
+
+lda = models.LdaModel(corpus=corpus, id2word=dictionary, num_topics=NUM_TOPICS,
+                      passes=PASSES, alpha="auto", eta="auto", random_state=42)
+
+os.makedirs("models", exist_ok=True)
+lda.save("models/lda_model")
+dictionary.save("models/dictionary.dict")
+
+for tid in range(NUM_TOPICS):
+    words = ", ".join(w for w, _ in lda.show_topic(tid, topn=15))
+    print(f"Topic {tid}: {words}")

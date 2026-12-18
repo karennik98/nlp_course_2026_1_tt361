@@ -1,0 +1,42 @@
+import itertools
+import pandas as pd
+
+df = pd.read_csv("student_data.csv").sort_values(["StudentID", "Day"])
+STATES, COLORS = ["H", "S"], ["R", "G", "B"]
+
+
+n_students = df.StudentID.nunique()
+first = df[df.Day == df.groupby("StudentID").Day.transform("min")]
+init = {m: (first.Mood == m).sum() / n_students for m in STATES}
+
+trans_cnt = {(a, b): 0 for a in STATES for b in STATES}
+for _, g in df.groupby("StudentID"):          
+    for a, b in zip(moods[:-1], moods[1:]):
+        trans_cnt[(a, b)] += 1
+# Count(M1) = number of times M1 has a successor (so each row sums to 1)
+out_cnt = {a: sum(trans_cnt[(a, b)] for b in STATES) for a in STATES}
+trans = {(a, b): trans_cnt[(a, b)] / out_cnt[a] for a in STATES for b in STATES}
+
+mood_cnt = df.Mood.value_counts().to_dict()
+emit = {(m, c): ((df.Mood == m) & (df.ShirtColor == c)).sum() / mood_cnt[m]
+        for m in STATES for c in COLORS}
+
+print("Initial probabilities:")
+for m in STATES: print(f"  P({m}) = {init[m]:.4f}")
+print("\nTransition matrix P(M2|M1):")
+print(pd.DataFrame([[trans[(a, b)] for b in STATES] for a in STATES], index=STATES, columns=STATES).round(4))
+print("\nEmission matrix P(C|M):")
+print(pd.DataFrame([[emit[(m, c)] for c in COLORS] for m in STATES], index=STATES, columns=COLORS).round(4))
+
+
+obs = ["R", "B", "G"]
+print(f"\nObserved: {obs}\n{'Sequence':<10}{'Probability':>14}")
+results = []
+for seq in itertools.product(STATES, repeat=3):
+    p = init[seq[0]] * emit[(seq[0], obs[0])]
+    for t in (1, 2):
+        p *= trans[(seq[t-1], seq[t])] * emit[(seq[t], obs[t])]
+    results.append((seq, p))
+    print(f"{','.join(seq):<10}{p:>14.6f}")
+best = max(results, key=lambda x: x[1])
+print(f"\nMost likely sequence: {','.join(best[0])}  (P = {best[1]:.6f})")

@@ -1,0 +1,109 @@
+import re
+import math
+from collections import Counter, defaultdict
+
+
+STOP_WORDS = {
+    'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 
+    'with', 'by', 'as', 'of', 'is', 'are', 'was', 'were', 'it', 'this', 
+    'that', 'from', 'by', 'an', 'be', 'or', 'are', 'from', 'at', 'as', 'your'
+}
+
+
+def preprocess_text(text):
+   
+    if not isinstance(text, str):
+        text = str(text)
+    
+    text = text.lower()
+    
+
+    text = re.sub(r'[^\w\s]', '', text)
+    text = re.sub(r'\d+', '', text)
+    
+    tokens = text.split()
+    
+    tokens = [word for word in tokens if word not in STOP_WORDS]
+    
+    return tokens
+
+
+def build_vocabulary(corpus):
+    
+    vocab = set()
+    for doc in corpus:
+        tokens = preprocess_text(doc)
+        vocab.update(tokens)
+    return sorted(list(vocab))
+
+def text_to_bow(text, vocabulary):
+    
+    tokens = preprocess_text(text)
+    token_counts = Counter(tokens)
+    return [token_counts[word] for word in vocabulary]
+
+def create_bow_vectors(corpus, vocabulary):
+    
+    return [text_to_bow(doc, vocabulary) for doc in corpus]
+
+
+
+def compute_tf(tokens, vocabulary):
+    
+    token_counts = Counter(tokens)
+    total_tokens = len(tokens) if len(tokens) > 0 else 1
+    return {word: token_counts[word] / total_tokens for word in vocabulary}
+
+def compute_idf(corpus, vocabulary):
+    
+    N = len(corpus)
+    df = defaultdict(int)
+    
+    
+    for doc in corpus:
+        unique_tokens = set(preprocess_text(doc))
+        for word in unique_tokens:
+            df[word] += 1
+            
+    idf = {}
+    for word in vocabulary:
+        doc_freq = df.get(word, 0)
+        # Հարթեցում (smooth IDF) զրոյի վրա բաժանումից խուսափելու համար
+        idf[word] = math.log(N / (doc_freq + 1)) + 1.0
+        
+    return idf
+
+def compute_tfidf_vectors(corpus, vocabulary, idf):
+    
+    tfidf_matrix = []
+    for doc in corpus:
+        tokens = preprocess_text(doc)
+        tf = compute_tf(tokens, vocabulary)
+        tfidf_vec = [tf[word] * idf[word] for word in vocabulary]
+        tfidf_matrix.append(tfidf_vec)
+    return tfidf_matrix
+
+
+
+def get_top_tfidf_words_per_category(corpus, categories, target_category, vocabulary, idf, top_n=10):
+    
+    cat_docs = [doc for doc, cat in zip(corpus, categories) if cat == target_category]
+    if not cat_docs:
+        return []
+    
+  
+    tfidf_sums = [0.0] * len(vocabulary)
+    for doc in cat_docs:
+        tokens = preprocess_text(doc)
+        tf = compute_tf(tokens, vocabulary)
+        for i, word in enumerate(vocabulary):
+            tfidf_sums[i] += tf[word] * idf[word]
+            
+   
+    avg_tfidf = [score / len(cat_docs) for score in tfidf_sums]
+    
+ 
+    word_scores = list(zip(vocabulary, avg_tfidf))
+    word_scores.sort(key=lambda x: x[1], reverse=True)
+    
+    return word_scores[:top_n]

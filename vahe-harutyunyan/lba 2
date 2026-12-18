@@ -1,0 +1,25 @@
+import json
+from gensim import corpora, models
+
+lda = models.LdaModel.load("models/lda_model")
+dictionary = corpora.Dictionary.load("models/dictionary.dict")
+
+print("Discovered topics (top 20 words):\n")
+for tid in range(lda.num_topics):
+    print(f"Topic {tid}:")
+    print("  " + ", ".join(f"{w} ({p:.3f})" for w, p in lda.show_topic(tid, topn=20)))
+
+labels = {}
+print("\nEnter a name for each topic (press Enter to keep the default).")
+for tid in range(lda.num_topics):
+    default = f"Topic {tid}"
+    name = input(f"Name for topic {tid}: ").strip()
+    labels[str(tid)] = name or default
+
+with open("models/topic_labels.json", "w", encoding="utf-8") as f:
+    json.dump(labels, f, indent=2, ensure_ascii=False)
+
+print("\nFinal summary:")
+for tid in range(lda.num_topics):
+    top = ", ".join(w for w, _ in lda.show_topic(tid, topn=5))
+    print(f"  {tid}: {labels[str(tid)]}  [{top}]")
