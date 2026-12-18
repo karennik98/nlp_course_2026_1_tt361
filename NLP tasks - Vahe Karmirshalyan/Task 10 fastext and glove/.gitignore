@@ -1,0 +1,3 @@
+# rebuilt by the scripts: python prepare_data.py, python train.py
+models/
+data/sentences.txt
