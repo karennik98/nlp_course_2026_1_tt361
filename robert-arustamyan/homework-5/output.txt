@@ -1,0 +1,15 @@
+Lines with words: 1436
+Initial words: 305
+First-order states: 2185
+Second-order states: 7088
+
+=== Examples from the three dictionaries ===
+P(w1): and 0.090, i 0.082, the 0.057, but 0.036, to 0.035
+P(w | 'the'): cellar 0.029, door 0.020, way 0.016, attic 0.016, voices 0.016
+P(w | 'in', 'the'): cellar 0.152, cold 0.043, dark 0.043, attic 0.043, undergrowth 0.022
+
+=== Generated poem (4 lines) ===
+who's got the whole thing to do the housework and besides
+like an army mule
+i slammed to the people
+we say good bye
