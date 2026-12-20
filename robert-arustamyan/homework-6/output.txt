@@ -1,0 +1,32 @@
+Loaded 5572 messages: 747 spam, 4825 ham
+Train: 4457 messages, test: 1115 messages
+
+=== Choosing epsilon ===
+epsilon = 1: validation accuracy 0.9742
+epsilon = 0.1: validation accuracy 0.9832
+epsilon = 0.01: validation accuracy 0.9686
+epsilon = 0.001: validation accuracy 0.9496
+Best: epsilon = 0.1
+
+=== Training ===
+spam: 591 messages, log prior -2.0204, vocabulary 2564 words, 14395 transitions
+ham: 3866 messages, log prior -0.1423, vocabulary 6110 words, 52672 transitions
+Shared vocabulary M = 7713 words
+
+=== Example predictions ===
+'Call me. I m unable to cal. Lets meet bhaskar, and deep'
+  log P(spam|M) = -93.18, log P(ham|M) = -84.91 -> ham (true: ham)
+"Can you just come in for a sec? There's somebody here I want"
+  log P(spam|M) = -136.73, log P(ham|M) = -96.59 -> ham (true: ham)
+'Hey... Why dont we just go watch x men and have lunch... Hah'
+  log P(spam|M) = -111.55, log P(ham|M) = -99.72 -> ham (true: ham)
+"There generally isn't one. It's an uncountable noun - u in t"
+  log P(spam|M) = -147.54, log P(ham|M) = -129.24 -> ham (true: ham)
+'Bored of speed dating? Try SPEEDCHAT, txt SPEEDCHAT to 80155'
+  log P(spam|M) = -229.03, log P(ham|M) = -230.33 -> spam (true: spam)
+
+=== Evaluation on the test set ===
+Accuracy: 1093/1115 = 0.9803
+Spam messages: 136 found, 20 missed
+Ham messages:  957 kept, 2 marked as spam
+For comparison, always answering 'ham' gives 0.8601
